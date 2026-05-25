@@ -1,0 +1,395 @@
+{
+	"info": {
+		"_postman_id": "8a7de4fb-36ff-4be9-ba4f-37604f86d8fa",
+		"name": "Rikkeistore - Payment & Log Levels API",
+		"description": "Bộ Collection kiểm thử toàn diện các Endpoint của hệ thống thanh toán Rikkeistore, phân tách đầy đủ các mức LOG LEVEL:\n- INFO: Thanh toán thành công, cập nhật đơn hàng thành PAID.\n- WARN: Lỗi nghiệp vụ (Không tìm thấy, không sở hữu, đã thanh toán, không đủ số dư, vi phạm Validation).\n- ERROR: Giả lập lỗi hệ thống sập / đứt kết nối DB (amount = 9999) in đầy đủ Stack Trace.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Khởi tạo dữ liệu người dùng",
+			"item": [
+				{
+					"name": "1.1 Tạo User 1 (tannguyen) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"tannguyen\",\n    \"email\": \"tannguyen@rikkei.edu.vn\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Tạo User 2 (hungpham) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"hungpham\",\n    \"email\": \"hungpham@rikkei.edu.vn\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Khởi tạo tài khoản thanh toán",
+			"item": [
+				{
+					"name": "2.1 Tạo tài khoản cho User 1 (500k) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"balance\": 500000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2.2 Tạo tài khoản cho User 2 (50k) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 2,\n    \"balance\": 50000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2.3 Lỗi Validation - Tạo tài khoản số dư âm (< 0) - Thất bại (WARN log)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"balance\": -15000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Khởi tạo đơn hàng",
+			"item": [
+				{
+					"name": "3.1 Tạo Đơn hàng 1 cho User 1 (300k) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"totalAmount\": 300000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3.2 Tạo Đơn hàng 2 cho User 1 (400k) - Thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"totalAmount\": 400000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Xử lý thanh toán và Log levels",
+			"item": [
+				{
+					"name": "4.1 Thanh toán Đơn hàng 1 thành công - [INFO LOG]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": 1,\n    \"userId\": 1,\n    \"amount\": 300000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payment/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4.2 Thanh toán lại đơn hàng đã PAID - Thất bại [WARN LOG]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": 1,\n    \"userId\": 1,\n    \"amount\": 300000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payment/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4.3 Thanh toán đơn hàng không thuộc sở hữu - Thất bại [WARN LOG]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": 2,\n    \"userId\": 2,\n    \"amount\": 400000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payment/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4.4 Thanh toán đơn hàng không đủ số dư tài khoản - Thất bại [WARN LOG]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": 2,\n    \"userId\": 1,\n    \"amount\": 400000.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payment/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4.5 Giả lập lỗi sập kết nối DB (amount = 9999) - Thất bại [ERROR LOG với Stack Trace]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": 2,\n    \"userId\": 1,\n    \"amount\": 9999.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payment/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
